@@ -1,0 +1,338 @@
+{
+  "entities": {
+    "Channel": {
+      "title": "Channel",
+      "description": "Public creator channel metadata, monetization status, ad earnings, and copyright strike standing without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_.-]+$" },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "bannerStyle": { "type": "string", "maxLength": 40 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "subscribersCount": { "type": "number" },
+        "totalViews": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "suspended", "banned"] },
+        "banReason": { "type": "string", "maxLength": 240 },
+        "watchTimeSeconds": { "type": "number" },
+        "adImpressionsFull": { "type": "number" },
+        "adImpressionsSkip5s": { "type": "number" },
+        "adsEarningsRs": { "type": "number" },
+        "adsEarningsUsd": { "type": "number" },
+        "copyrightStrikes": { "type": "number" },
+        "monetizationStatus": { "type": "string", "enum": ["not_applied", "pending", "approved", "rejected", "demonetized"] },
+        "monetizationTrack": { "type": "string", "enum": ["none", "video_5_levels", "shorts_365d"] },
+        "monetizationNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "handle", "photoURL", "bannerStyle", "bio", "subscribersCount", "totalViews", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account PII and preferences restricted to owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "themePreference": { "type": "string", "enum": ["dark", "light"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "themePreference", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted platform administrator marker document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Video or Short uploaded to AZP with optional contentHash and copyright match state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ownerHandle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "ownerAvatar": { "type": "string", "maxLength": 500 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "category": { "type": "string", "enum": ["Cinema", "Music & Audio", "Technology", "Travel & Drone", "Culinary", "Action & Sports", "Education", "Gaming"] },
+        "format": { "type": "string", "enum": ["video", "short"] },
+        "visibility": { "type": "string", "enum": ["public", "unlisted", "private"] },
+        "moderationStatus": { "type": "string", "enum": ["approved", "flagged", "removed"] },
+        "videoUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "thumbnailUrl": { "type": "string", "maxLength": 600 },
+        "durationSec": { "type": "number" },
+        "tags": { "type": "array" },
+        "viewsCount": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "dislikesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "contentHash": { "type": "string", "maxLength": 128 },
+        "copyrightClaim": { "type": "boolean" },
+        "copyrightOriginalVideoId": { "type": "string", "maxLength": 128 },
+        "copyrightOriginalOwnerName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "ownerName", "ownerHandle", "ownerAvatar", "title", "description", "category", "format", "visibility", "moderationStatus", "videoUrl", "thumbnailUrl", "durationSec", "tags", "viewsCount", "likesCount", "dislikesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a video.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "likesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "videoId", "authorId", "authorName", "authorAvatar", "text", "likesCount", "createdAt", "updatedAt"]
+    },
+    "VideoReaction": {
+      "title": "VideoReaction",
+      "description": "User like or dislike reaction for a video.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["like", "dislike"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "userId", "type", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User subscription to a creator channel.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string", "maxLength": 128 },
+        "subscriberId": { "type": "string", "maxLength": 128 },
+        "channelName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "channelAvatar": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "subscriberId", "channelName", "channelAvatar", "createdAt"]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "User watch history item with resume progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "thumbnailUrl": { "type": "string", "maxLength": 600 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "durationSec": { "type": "number" },
+        "progressSec": { "type": "number" },
+        "watchedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "videoId", "title", "thumbnailUrl", "ownerName", "durationSec", "progressSec", "watchedAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "User playlist or Watch Later collection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "videoIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "description", "visibility", "videoIds", "createdAt", "updatedAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Content moderation report submitted for admin review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "videoTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "enum": ["Spam or misleading", "Copyright claim", "Harassment", "Unsafe content", "Other"] },
+        "details": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "videoId", "videoTitle", "reporterId", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientId", "actorName", "message", "videoId", "read", "createdAt"]
+    },
+    "AdEvent": {
+      "title": "AdEvent",
+      "description": "Ad impression payout record (full watch or 5-second skip).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "creatorId": { "type": "string", "maxLength": 128 },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "videoTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "viewerId": { "type": "string", "maxLength": 128 },
+        "eventType": { "type": "string", "enum": ["full_watch", "skip_5s"] },
+        "amountRs": { "type": "number" },
+        "amountUsd": { "type": "number" },
+        "watchedSec": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "creatorId", "creatorName", "videoId", "videoTitle", "viewerId", "eventType", "amountRs", "amountUsd", "watchedSec", "createdAt"]
+    },
+    "CopyrightClaim": {
+      "title": "CopyrightClaim",
+      "description": "Automated copyright duplicate detection claim and strike record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "infringingVideoId": { "type": "string", "maxLength": 128 },
+        "infringingVideoTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "infringingOwnerId": { "type": "string", "maxLength": 128 },
+        "infringingOwnerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "originalVideoId": { "type": "string", "maxLength": 128 },
+        "originalVideoTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "originalOwnerId": { "type": "string", "maxLength": 128 },
+        "originalOwnerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "matchType": { "type": "string", "enum": ["binary_hash", "source_url", "title_signature"] },
+        "strikeNumber": { "type": "number" },
+        "status": { "type": "string", "enum": ["active_strike", "cleared"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "infringingVideoId", "infringingVideoTitle", "infringingOwnerId", "infringingOwnerName", "originalVideoId", "originalVideoTitle", "originalOwnerId", "originalOwnerName", "matchType", "strikeNumber", "status", "createdAt"]
+    },
+    "MonetizationApplication": {
+      "title": "MonetizationApplication",
+      "description": "Creator monetization eligibility application queued for admin approval or rejection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "creatorId": { "type": "string", "maxLength": 128 },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "creatorHandle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "track": { "type": "string", "enum": ["none", "video_5_levels", "shorts_365d"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "demonetized"] },
+        "algorithmSummary": { "type": "string", "maxLength": 400 },
+        "copyrightStrikesAtApply": { "type": "number" },
+        "totalViews": { "type": "number" },
+        "totalLikes": { "type": "number" },
+        "watchTimeHours": { "type": "number" },
+        "followersCount": { "type": "number" },
+        "totalComments": { "type": "number" },
+        "shorts365Views": { "type": "number" },
+        "shortsLikes": { "type": "number" },
+        "shortsComments": { "type": "number" },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "creatorId", "creatorName", "creatorHandle", "track", "status", "algorithmSummary", "copyrightStrikesAtApply", "totalViews", "totalLikes", "watchTimeHours", "followersCount", "totalComments", "shorts365Views", "shortsLikes", "shortsComments", "adminNote", "createdAt", "updatedAt"]
+    },
+    "MonetizationSettings": {
+      "title": "MonetizationSettings",
+      "description": "Admin-configurable ad payout rate table and USD exchange conversion.",
+      "type": "object",
+      "properties": {
+        "fullAdPayoutRs": { "type": "number" },
+        "skip5sAdPayoutRs": { "type": "number" },
+        "usdRate": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullAdPayoutRs", "skip5sAdPayoutRs", "usdRate", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Public creator channels and monetization state."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user PII and preferences."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role directory."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/Video" },
+      "description": "Public, unlisted, and private videos/shorts."
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments attached to a video."
+    },
+    "/videoReactions/{reactionId}": {
+      "schema": { "$ref": "#/entities/VideoReaction" },
+      "description": "Like and dislike markers keyed by videoId_userId."
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Channel subscriptions keyed by channelId_subscriberId."
+    },
+    "/watchHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryEntry" },
+      "description": "Per-user watch history keyed by userId_videoId."
+    },
+    "/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "User playlists including Watch Later."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Moderation reports queue."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications."
+    },
+    "/adEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AdEvent" },
+      "description": "Ad impression payout ledger."
+    },
+    "/copyrightClaims/{claimId}": {
+      "schema": { "$ref": "#/entities/CopyrightClaim" },
+      "description": "Copyright duplicate claims and strike logs."
+    },
+    "/monetizationApplications/{appId}": {
+      "schema": { "$ref": "#/entities/MonetizationApplication" },
+      "description": "Monetization eligibility applications reviewed by Admin."
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/MonetizationSettings" },
+      "description": "Platform monetization payout rate settings."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AZP",
+  "description": "AZP is a responsive video sharing platform with Website discovery, Creator Studio, and Admin moderation powered by Google Authentication and a mouse-reactive custom player.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
